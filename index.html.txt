@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>WrathBorne Pirates</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Pirata+One&display=swap');
+
+body {
+  margin:0;
+  font-family: 'Pirata One', cursive;
+  color:white;
+  overflow-x:hidden;
+  background:black;
+}
+
+/* 🌊 MOVING OCEAN */
+body::before {
+  content:"";
+  position:fixed;
+  width:200%;
+  height:200%;
+  background:url('images/background.webp') repeat;
+  background-size:cover;
+  animation:wave 20s linear infinite;
+  z-index:-1;
+  opacity:0.5;
+}
+
+@keyframes wave {
+  from {transform:translateX(0);}
+  to {transform:translateX(-50%);}
+}
+
+/* 🐉 INTRO SCREEN */
+#intro {
+  position:fixed;
+  width:100%;
+  height:100%;
+  background:black;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  z-index:999;
+  animation:fadeOut 3s forwards 2s;
+}
+
+#intro img {
+  width:150px;
+  animation:spin 2s linear infinite;
+}
+
+@keyframes spin {
+  from {transform:rotate(0);}
+  to {transform:rotate(360deg);}
+}
+
+@keyframes fadeOut {
+  to {opacity:0; visibility:hidden;}
+}
+
+/* NAVIGATION */
+nav {
+  text-align:center;
+  padding:15px;
+  background:rgba(0,0,0,0.7);
+}
+
+nav button {
+  margin:5px;
+  padding:10px 20px;
+  background:red;
+  border:none;
+  color:white;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+nav button:hover {
+  background:darkred;
+  transform:scale(1.1);
+}
+
+/* SECTIONS */
+.section {
+  display:none;
+  padding:60px 20px;
+  text-align:center;
+  animation:fade 0.5s;
+}
+
+.active {
+  display:block;
+}
+
+@keyframes fade {
+  from {opacity:0;}
+  to {opacity:1;}
+}
+
+/* BOXES */
+.box {
+  background:rgba(0,0,0,0.7);
+  padding:20px;
+  margin:20px auto;
+  max-width:700px;
+  border-radius:10px;
+}
+
+/* BUTTONS */
+button.main {
+  padding:12px 25px;
+  background:red;
+  border:none;
+  color:white;
+  cursor:pointer;
+  margin-top:15px;
+  transition:0.3s;
+}
+
+button.main:hover {
+  background:darkred;
+  transform:scale(1.1);
+}
+
+/* LOGO */
+.logo {
+  width:130px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🐉 INTRO -->
+<div id="intro">
+  <img src="images/logo.png">
+  <h2>Entering The Grand Line...</h2>
+</div>
+
+<!-- NAV -->
+<nav>
+  <button onclick="show('home')">Home</button>
+  <button onclick="show('crew')">Crew</button>
+  <button onclick="show('search')">Standards</button>
+</nav>
+
+<!-- HOME -->
+<div id="home" class="section active">
+  <img class="logo" src="images/logo.png">
+  <h1>The WrathBorne Pirates</h1>
+
+  <button class="main" onclick="show('oath')">
+    Sail the Grand Blue with our Crew!
+  </button>
+
+  <h2>Crew Information</h2>
+  <button class="main" onclick="show('crew')">Read Full History</button>
+
+  <h2>What We're Searching For 👥</h2>
+  <button class="main" onclick="show('search')">Explained</button>
+
+  <hr>
+
+  <p>Follow your dreams! Set Sail and find your destiny.</p>
+  <button class="main" onclick="show('contact')">Contact Us</button>
+</div>
+
+<!-- OATH -->
+<div id="oath" class="section">
+<h2>The Oath of the Endless Sea 🌊</h2>
+<div class="box">
+<p>
+The world is vast.<br>
+The seas are cruel.<br>
+And dreams are not given to those who are afraid.<br><br>
+
+But I am not afraid.<br>
+I will sail into the unknown.<br>
+I will laugh in the face of storms.<br><br>
+
+No fear.<br>
+No betrayal.<br>
+No surrender.<br><br>
+
+I am a WrathBorne Pirate.<br>
+My dreams will never die.
+</p>
+</div>
+
+<button class="main" onclick="show('discord')">Continue</button>
+</div>
+
+<!-- DISCORD -->
+<div id="discord" class="section">
+<h2>FROM THE CAPTAIN</h2>
+<p>
+"I'm grateful you joined my crew.  
+Under my flag, your sun will never set.  
+GO NAKAMA!"
+</p>
+
+<a href="https://discord.gg/HuAVt2wq" target="_blank">
+<button class="main">Join Discord</button>
+</a>
+
+<button class="main" onclick="show('home')">NAKAMA 4EVA!</button>
+</div>
+
+<!-- CREW -->
+<div id="crew" class="section">
+<h2>Crew Information</h2>
+<div class="box">
+<p>
+A crew inspired by freedom, adventure, and loyalty.  
+Chasing dreams across the endless sea.
+</p>
+</div>
+<button class="main" onclick="show('home')">ARRRRRRGH!</button>
+</div>
+
+<!-- SEARCH -->
+<div id="search" class="section">
+<h2>The Yes And The No</h2>
+<div class="box">
+<h3>YES:</h3>
+<p>Hardworking, loyal, real people.</p>
+
+<h3>NO:</h3>
+<p>No negativity. No bringing others down.</p>
+</div>
+<button class="main" onclick="show('home')">YAAAAAAHOOOOOOO!</button>
+</div>
+
+<!-- CONTACT -->
+<div id="contact" class="section">
+<h2>Contact</h2>
+<div class="box">
+<p>Captain - heartracervxz</p>
+<p>Right Hand - heartracerkami</p>
+<p>Left Hand - markoticsss</p>
+</div>
+<button class="main" onclick="show('home')">THE RELL PIECE!</button>
+</div>
+
+<script>
+function show(id){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+</script>
+
+</body>
+</html>
